@@ -1,4 +1,7 @@
 const tg=window.Telegram?.WebApp;
+console.log("Telegram:", window.Telegram);
+console.log("WebApp:", tg);
+console.log("initData:", tg?.initData);
 if(tg){tg.ready();tg.expand();tg.setHeaderColor?.("#090806");tg.setBackgroundColor?.("#090806");}
 let initData=tg?.initData||"", profile=null, crashGame=null, crashTimer=null, multiplier=1;
 const headers={"Content-Type":"application/json","X-Telegram-Init-Data":initData};
