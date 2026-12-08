@@ -21,7 +21,8 @@ WITHDRAW_RESERVE = int(os.getenv("BOT_WITHDRAW_RESERVE", "100"))
 BIG_WIN_THRESHOLD = int(os.getenv("BIG_WIN_THRESHOLD", "500"))
 
 app = FastAPI(title="LudoGift API")
-app.mount("/static", StaticFiles(directory="static"), name="static")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
 
 @contextmanager
 def db():
