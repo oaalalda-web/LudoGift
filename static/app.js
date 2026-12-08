@@ -1,5 +1,5 @@
 const tg=window.Telegram?.WebApp;
-alert("WebApp: "+!!tg+"\nInitData: "+!!tg?.initData+"\nДлина: "+(tg?.initData?.length||0));
+alert("WebApp: "+!!tg+" | InitData: "+!!tg?.initData+" | Length: "+(tg?.initData?.length||0));
 console.log("Telegram:", window.Telegram);
 console.log("WebApp:", tg);
 console.log("initData:", tg?.initData);
