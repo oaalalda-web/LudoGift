@@ -183,7 +183,7 @@ def index():
     return FileResponse("static/index.html")
 
 @app.get("/api/profile")
-def profile(x_telegram_init_data: str = Header(default="")):
+def profile(x_telegram_init_data: str = Header(default=""), tg_web_app_data: str = Header(default="")):
     u = current_user(x_telegram_init_data)
     with db() as c:
         row = c.execute("SELECT * FROM users WHERE user_id=?", (u["id"],)).fetchone()
