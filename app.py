@@ -244,7 +244,7 @@ CASE_TYPES = {
 
 @app.get("/api/inventory")
 def get_inventory(x_telegram_init_data: str = Header(default="")):
-    u=current_user(x_telegram_init_data)
+    u = current_user(x_telegram_init_data or tg_web_app_data)
     with db() as c:
         rows=c.execute("SELECT id,item_key,item_name,rarity,emoji,sell_value,acquired_at FROM inventory WHERE user_id=? AND status='owned' ORDER BY id DESC",(u["id"],)).fetchall()
     return {"items":[dict(x) for x in rows]}
