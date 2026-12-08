@@ -4,7 +4,7 @@ console.log("Telegram:", window.Telegram);
 console.log("WebApp:", tg);
 console.log("initData:", tg?.initData);
 if(tg){tg.ready();tg.expand();tg.setHeaderColor?.("#090806");tg.setBackgroundColor?.("#090806");}
-let initData=tg?.initData||"", profile=null, crashGame=null, crashTimer=null, multiplier=1;
+let initData=tg?.initData||tg?.initDataUnsafe?.user?JSON.stringify(tg.initDataUnsafe):"", profile=null, crashGame=null, crashTimer=null, multiplier=1;
 const headers={"Content-Type":"application/json","X-Telegram-Init-Data":initData};
 async function api(path,method="GET",body){let r=await fetch(path,{method,headers,...(body?{body:JSON.stringify(body)}:{})});let d=await r.json();if(!r.ok)throw Error(d.detail||"Ошибка сервера");return d}
 function toast(t){let e=document.getElementById("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2400)}
